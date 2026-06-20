@@ -286,11 +286,14 @@ img {
 }
 
 .postit-image-wrapper {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  top: 52%;
-  z-index: 100;
-  width: min(520px, 78%);
+  top: 50%;
+  z-index: 10000;
+  /* Recorta el lienzo transparente: 490 px equivalen al 270 % del post-it visible anterior. */
+  width: min(490px, 80vw, 84.2vh);
+  aspect-ratio: 669 / 715;
+  overflow: hidden;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -304,8 +307,12 @@ img {
 }
 
 .postit-image {
+  position: absolute;
+  top: -31.05%;
+  left: -85.5%;
   display: block;
-  width: 100%;
+  width: 287%;
+  max-width: none;
   height: auto;
   margin: 0;
   padding: 0;
@@ -316,10 +323,10 @@ img {
 
 .close-postit {
   position: absolute;
-  top: 30%;
-  right: auto;
-  left: 61%;
-  z-index: 120;
+  top: 8%;
+  right: 6%;
+  left: auto;
+  z-index: 10001;
   margin: 0;
   padding: 0;
   background: transparent;
@@ -327,7 +334,7 @@ img {
   color: #3a2a2a;
   cursor: pointer;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(18px, 2vw, 24px);
+  font-size: clamp(22px, 2vw, 30px);
   line-height: 1;
   pointer-events: auto;
 }
